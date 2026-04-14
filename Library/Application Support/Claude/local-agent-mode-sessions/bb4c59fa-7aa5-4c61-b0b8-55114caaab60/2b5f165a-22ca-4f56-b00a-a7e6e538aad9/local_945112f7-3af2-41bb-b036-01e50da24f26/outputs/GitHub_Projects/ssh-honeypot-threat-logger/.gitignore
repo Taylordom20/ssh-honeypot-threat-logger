@@ -1,0 +1,28 @@
+# Keys - never commit
+keys/*.pem
+keys/*.key
+keys/host_key*
+!keys/generate_keys.py
+
+# Logs
+logs/
+*.log
+*.json.log
+
+# Config with secrets
+config/config.yaml
+!config/config.example.yaml
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+venv/
+.env
+
+# IDE
+.vscode/
+.idea/
+*.swp

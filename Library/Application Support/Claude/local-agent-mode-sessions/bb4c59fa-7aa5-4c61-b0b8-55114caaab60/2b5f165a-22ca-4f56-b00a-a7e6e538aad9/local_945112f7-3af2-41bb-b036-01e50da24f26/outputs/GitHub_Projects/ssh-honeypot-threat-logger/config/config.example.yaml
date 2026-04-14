@@ -1,0 +1,52 @@
+# SSH Honeypot Configuration
+# Copy to config.yaml and customize
+
+server:
+  host: "0.0.0.0"
+  port: 2222
+  banner: "SSH-2.0-OpenSSH_8.9p1 Ubuntu-3ubuntu0.6"
+  max_connections: 50
+  connection_timeout: 300  # seconds
+
+authentication:
+  # Allow some logins to capture post-auth behavior
+  allow_login: true
+  # Credentials that grant fake shell access
+  allowed_credentials:
+    - username: "admin"
+      password: "admin123"
+    - username: "root"
+      password: "toor"
+  max_auth_attempts: 6
+
+fake_shell:
+  hostname: "ubuntu-server-01"
+  enabled: true
+  session_timeout: 180  # seconds
+  # Commands the fake shell supports
+  motd: "Welcome to Ubuntu 22.04.3 LTS (GNU/Linux 5.15.0-91-generic x86_64)"
+
+logging:
+  directory: "logs"
+  max_file_size_mb: 50
+  backup_count: 10
+  log_credentials: true
+  log_commands: true
+  json_format: true
+
+geolocation:
+  enabled: true
+  provider: "ip-api"  # free tier: 45 requests/minute
+  cache_ttl: 3600     # cache results for 1 hour
+  timeout: 5          # request timeout in seconds
+
+rate_limiting:
+  enabled: true
+  max_connections_per_ip: 10
+  window_seconds: 60
+
+dashboard:
+  enabled: true
+  host: "127.0.0.1"
+  port: 5000
+  refresh_interval: 30  # seconds
